@@ -1,0 +1,30 @@
+:root {
+  --ink: #000;
+  --muted: #6b7c85;
+  --rule: #e6e6e6;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+body { margin: 0; font-family: var(--font); color: var(--ink); background: #fff; }
+main { max-width: 980px; margin: 2rem auto; padding: 0 1rem; }
+h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+.lede { color: var(--muted); font-size: .9rem; line-height: 1.45; margin: 0 0 1rem; }
+
+.gl-repo { border-top: 1px solid var(--ink); padding: .75rem 0 1.25rem; }
+.gl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.gl-name { font-weight: 700; font-size: 1.05rem; }
+.gl-share { font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.gl-stats { display: flex; gap: .25rem 1.1rem; flex-wrap: wrap; color: var(--muted); font-size: .8rem; margin: .25rem 0 .5rem;
+            font-variant-numeric: tabular-nums; }
+.gl-stats b { color: var(--ink); font-weight: 600; }
+.gl-repo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gl-repo svg text { font-family: var(--font); font-size: 10px; fill: var(--muted); }
+.gl-panel-label { font-size: 9px !important; letter-spacing: .06em; text-transform: uppercase; }
+
+.legend { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin-bottom: 1rem; }
+.legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.legend i { display: inline-block; width: 12px; height: 12px; }
+
+.tip { position: fixed; pointer-events: none; background: #fff; border: 1px solid var(--ink); padding: .45rem .6rem;
+       font-size: .78rem; line-height: 1.4; max-width: 340px; z-index: 10; font-variant-numeric: tabular-nums; }
+.tip .t-sub { font-weight: 600; margin-bottom: .2rem; }
+.tip .t-meta { color: var(--muted); margin-bottom: .25rem; }

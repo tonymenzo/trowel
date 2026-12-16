@@ -1,0 +1,39 @@
+:root { --ink: #000; --other: #a3acb1; --muted: #5c6b73; --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: #fff; }
+main { max-width: 1000px; margin: 2.5rem auto; padding: 0 1rem; }
+h2 { font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+     margin: 2.25rem 0 .75rem; }
+
+.key { display: flex; gap: 1.25rem; font-size: .85rem; color: var(--muted); }
+.key span { display: inline-flex; align-items: center; gap: .45rem; }
+.key b { color: var(--ink); font-weight: 600; }
+.key i { width: 11px; height: 11px; display: inline-block; }
+.key i.me { background: var(--ink); } .key i.other { background: var(--other); }
+
+/* compact barcodes */
+.bc-row { display: grid; grid-template-columns: 11rem 1fr; align-items: center; gap: 1rem; margin: .35rem 0; }
+.bc-name { font-size: .9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bc-row svg { display: block; width: 100%; }
+
+/* strata */
+.st-repo { margin: 0 0 2rem; }
+.st-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .35rem; }
+.st-name { font-weight: 700; font-size: 1rem; }
+.st-span { font-size: .8rem; color: var(--muted); }
+.st-repo svg { display: block; }
+svg text { font-family: var(--font); font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+
+.tip { position: fixed; pointer-events: none; background: #fff; border: 1px solid var(--ink); padding: .4rem .55rem;
+       font-size: .8rem; line-height: 1.4; max-width: 300px; z-index: 10; font-variant-numeric: tabular-nums; }
+.tip .m { color: var(--muted); }
+
+h3 { font-size: .8rem; font-weight: 600; color: var(--ink); margin: 1.25rem 0 .5rem; }
+.bc-name a, .st-name a { color: inherit; text-decoration: none; }
+.bc-name a:hover, .st-name a:hover { text-decoration: underline; }
+.st-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 1.5rem 2rem; }
+.st-grid .st-repo { margin: 0; min-width: 0; }
+.st-name { font-size: .92rem; }
+svg text.halo { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; fill: var(--ink); }
+/* align charts on a common baseline so heights compare across a row */
+.st-grid .st-repo { display: flex; flex-direction: column; }
+.st-grid .st-repo > div:last-child { margin-top: auto; }

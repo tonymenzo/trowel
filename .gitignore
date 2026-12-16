@@ -1,0 +1,11 @@
+# Extracted history can contain commit messages and author emails from private
+# repos; keep it out of version control until a repo is explicitly cleared.
+data/
+__pycache__/
+.cache/
+.repos/
+.gitattributes-trowel
+.site-data/
+
+# Personal config (real author emails); copy config.example.json to start.
+config.json

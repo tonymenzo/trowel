@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trowel · strata</title>
+<link rel="stylesheet" href="strata.css">
+</head>
+<body>
+<main>
+  <div class="key"><span><i class="me"></i><b id="me-name"></b></span><span><i class="other"></i>others</span></div>
+
+  <h2>compact</h2>
+  <div id="barcodes"></div>
+
+  <h2>strata</h2>
+  <div id="strata"></div>
+</main>
+<div id="tip" class="tip" hidden></div>
+<script src="strata.js"></script>
+<script>Strata.mountAll({dataUrl: '../data/'});</script>
+</body>
+</html>

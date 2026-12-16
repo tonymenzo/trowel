@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trowel</title>
+<link rel="stylesheet" href="lanes.css">
+</head>
+<body>
+<main>
+  <h1>trowel</h1>
+  <p class="lede">Line-level authorship per repository. <b>Top:</b> surviving lines of code by author over time.
+  <b>Bottom:</b> one bar per commit &mdash; lines added above the axis, lines removed below, shaded by
+  <i>who originally wrote</i> the removed code. Arcs mark merged branches.</p>
+  <div id="legend" class="legend"></div>
+  <div id="repos"></div>
+</main>
+<div id="tip" class="tip" hidden></div>
+<script src="lanes.js"></script>
+<script>
+  GitLanes.mountAll(document.getElementById('repos'), {
+    dataUrl: '../data/',
+    legend: document.getElementById('legend'),
+  });
+</script>
+</body>
+</html>

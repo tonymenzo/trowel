@@ -1,0 +1,55 @@
+{
+  "me": "Ada Lovelace",
+  "aliases": {
+    "Ada Lovelace": [
+      "ada@example.org",
+      "ada@*.example.edu",
+      "A. Lovelace"
+    ],
+    "Charles Babbage": [
+      "charles@example.org",
+      "cbabbage"
+    ]
+  },
+  "include_ext": [
+    "py",
+    "wl",
+    "m",
+    "fr",
+    "sh",
+    "js",
+    "ts",
+    "jl",
+    "c",
+    "cc",
+    "cxx",
+    "cpp",
+    "h",
+    "hh",
+    "hpp",
+    "f",
+    "f90",
+    "rs",
+    "go",
+    "toml",
+    "yaml",
+    "yml",
+    "cfg",
+    "ipynb"
+  ],
+  "exclude_glob": [
+    "*/vendor/*",
+    "*/third_party/*",
+    "*_pb2.py",
+    "*.min.js",
+    "*/fixtures/*",
+    "*/.ipynb_checkpoints/*",
+    ".ipynb_checkpoints/*"
+  ],
+  "repos": [
+    {
+      "name": "trowel",
+      "url": "https://github.com/tonymenzo/trowel"
+    }
+  ]
+}
