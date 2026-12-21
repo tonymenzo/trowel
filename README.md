@@ -39,3 +39,13 @@ Repos, author aliases and file filters live in `config.json` (gitignored,
 since it holds real email addresses; start from `config.example.json`). Aliases map
 canonical names to emails, email patterns, or other spellings of the name. `data/` is
 gitignored: extracted history includes commit subjects and author names.
+
+When a commit's git author didn't write the code (say, a maintainer importing
+someone else's work), give the repo a `credit` map from commit-sha prefixes to
+the real author: `{"name": "x", "url": "...", "credit": {"dead7d8": "Ada Lovelace"}}`.
+
+Mark a repo `"private": true` to publish only its line counts: `export.py` drops
+its URL and replaces commit ids with sequence numbers. Clone access is up to
+git (a credential helper, or a token in CI). `export.py --keep` carries over a
+repo's entry from the existing output when it has no data this run, so a
+failed fetch doesn't drop a chart.

@@ -74,15 +74,23 @@ class Identity:
     """Map (name, email) to a canonical author. Alias entries containing "@"
     are exact emails or fnmatch patterns (e.g. ``ada@*.example.edu``); any
     other entry is an author name, matched case-insensitively. Names let a
-    public config avoid listing anyone's email address."""
+    public config avoid listing anyone's email address.
 
-    def __init__(self, aliases: dict[str, list[str]]):
+    ``credit`` maps commit-sha prefixes to an author, for commits whose git
+    author is not who wrote the code (e.g. a maintainer importing someone
+    else's work); lines that originate in those commits are credited there."""
+
+    def __init__(self, aliases: dict[str, list[str]], credit: dict[str, str] | None = None):
+        self.credit = [(k.lower(), v) for k, v in (credit or {}).items()]
         emails = [(e.lower(), n) for n, es in aliases.items() for e in es if "@" in e]
         self.by_email = {e: n for e, n in emails if not set(e) & set("*?[")}
         self.patterns = [(e, n) for e, n in emails if set(e) & set("*?[")]
         self.by_name = {e.lower(): n for n, es in aliases.items() for e in es if "@" not in e}
 
-    def __call__(self, name: str, email: str) -> str:
+    def __call__(self, name: str, email: str, sha: str = "") -> str:
+        for prefix, who in self.credit:
+            if sha.startswith(prefix):
+                return who
         email = email.strip("<>").lower()
         if email in self.by_email:
             return self.by_email[email]
@@ -171,7 +179,7 @@ def blame_lines(repo: str, rev: str, path: str, ranges: list[tuple[int, int]] | 
     out, name, email, t, sha = [], "", "", 0, ""
     for line in text.splitlines():
         if line.startswith("\t"):
-            out.append((ident(name, email), t, sha))
+            out.append((ident(name, email, sha), t, sha))
         elif SHA_RE.match(line):
             sha = line[:40]
         elif line.startswith("author "):
@@ -236,7 +244,7 @@ def load_commits(repo: str, ref: str, ident: Identity) -> list[dict]:
     commits = []
     for line in text.splitlines():
         sha, parents, name, email, t, subj = line.split(SEP, 5)
-        commits.append({"sha": sha, "parents": parents.split(), "author": ident(name, email),
+        commits.append({"sha": sha, "parents": parents.split(), "author": ident(name, email, sha),
                         "t": int(t), "subject": subj[:120]})
     return commits
 
@@ -298,11 +306,12 @@ def resolve_repo(spec: dict, fetch: bool) -> tuple[str, str]:
 
 def extract(cfg: dict, spec: dict, jobs: int, fetch: bool = True) -> dict:
     repo, ref = resolve_repo(spec, fetch)
-    ident = Identity(cfg.get("aliases", {}))
+    ident = Identity(cfg.get("aliases", {}), spec.get("credit"))
     keep = PathFilter(spec.get("include_ext", cfg["include_ext"]),
                       cfg.get("exclude_glob", []) + spec.get("exclude_glob", []))
     # cache key covers everything that changes a per-commit record
-    key = json.dumps([SCHEMA, sorted(keep.ext), keep.exclude, cfg.get("aliases", {})], sort_keys=True)
+    key = json.dumps([SCHEMA, sorted(keep.ext), keep.exclude, cfg.get("aliases", {}),
+                      spec.get("credit", {})], sort_keys=True)
     cache_dir = ROOT / ".cache" / spec["name"] / hashlib.sha1(key.encode()).hexdigest()[:12]
     cache_dir.mkdir(parents=True, exist_ok=True)
 
@@ -390,6 +399,7 @@ def extract(cfg: dict, spec: dict, jobs: int, fetch: bool = True) -> dict:
               f"  diff {d:+} ({100 * d / tot:+.1f}% of code){flag}", file=sys.stderr)
     print(f"[{spec['name']}] done in {time.time() - t0:.0f}s", file=sys.stderr)
     return {"name": spec["name"], "group": spec.get("group"), "url": spec.get("url"),
+            "private": bool(spec.get("private")),
             "ref": ref, "me": cfg["me"], "authors": authors,
             "generated": int(time.time()), "commits": out_commits, "series": series,
             "strata": strata_series["month"], "strata_by": strata_series, "releases": releases,
